@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@400;600&family=Work+Sans:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #0a0e14;
+            --bg-secondary: #151922;
+            --text-primary: #e6e8eb;
+            --text-secondary: #8b92a3;
+            --accent: #d4a574;
+            --accent-hover: #e8b885;
+            --border: #1f2530;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Work Sans', sans-serif;
+            background: linear-gradient(135deg, #0a0e14 0%, #151922 50%, #0d1118 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-primary);
+            position: relative;
+            overflow: hidden;
+        }
+
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(212, 165, 116, 0.05) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(139, 146, 163, 0.03) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .container {
+            max-width: 900px;
+            width: 90%;
+            padding: 3rem;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        header {
+            margin-bottom: 4rem;
+            text-align: center;
+        }
+
+        h1 {
+            font-family: 'Crimson Pro', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            animation: slideDown 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .subtitle {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            animation: slideDown 0.8s ease-out 0.4s both;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            animation: fadeInGrid 0.8s ease-out 0.6s both;
+        }
+
+        @keyframes fadeInGrid {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        .link-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, var(--accent) 0%, transparent 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .link-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent);
+            box-shadow: 0 8px 24px rgba(212, 165, 116, 0.15);
+        }
+
+        .link-card:hover::before {
+            opacity: 0.05;
+        }
+
+        .icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 1rem;
+            background: var(--accent);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--bg-primary);
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .link-card:hover .icon {
+            background: var(--accent-hover);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .link-name {
+            font-family: 'Crimson Pro', serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .link-url {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .link-card:nth-child(1) { animation-delay: 0.1s; }
+        .link-card:nth-child(2) { animation-delay: 0.15s; }
+        .link-card:nth-child(3) { animation-delay: 0.2s; }
+        .link-card:nth-child(4) { animation-delay: 0.25s; }
+        .link-card:nth-child(5) { animation-delay: 0.3s; }
+        .link-card:nth-child(6) { animation-delay: 0.35s; }
+        .link-card:nth-child(7) { animation-delay: 0.4s; }
+        .link-card:nth-child(8) { animation-delay: 0.45s; }
+        .link-card:nth-child(9) { animation-delay: 0.5s; }
+
+        @keyframes cardSlide {
+            from {
+                opacity: 0;
+                transform: translateX(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .link-card {
+            animation: cardSlide 0.6s ease-out both;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 2rem 1.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .links-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 1rem;
+            }
+
+            .link-card {
+                padding: 1.5rem 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Vuurvos gaan!</h1>
+            <div class="subtitle">Quick Access</div>
+        </header>
+
+        <div class="links-grid">
+            <a href="https://www.hotukdeals.com" class="link-card">
+                <div class="icon">H</div>
+                <div class="link-name">Hot UK Deals</div>
+                <div class="link-url">hotukdeals.com</div>
+            </a>
+
+            <a href="https://tweakers.net" class="link-card">
+                <div class="icon">T</div>
+                <div class="link-name">Tweakers</div>
+                <div class="link-url">tweakers.net</div>
+            </a>
+
+            <a href="https://twitter.com" class="link-card">
+                <div class="icon">𝕏</div>
+                <div class="link-name">Twitter</div>
+                <div class="link-url">twitter.com</div>
+            </a>
+
+            <a href="https://bsky.app" class="link-card">
+                <div class="icon">B</div>
+                <div class="link-name">Bluesky</div>
+                <div class="link-url">bsky.app</div>
+            </a>
+
+            <a href="https://news.google.com" class="link-card">
+                <div class="icon">G</div>
+                <div class="link-name">Google News</div>
+                <div class="link-url">news.google.com</div>
+            </a>
+
+            <a href="https://www.volkskrant.nl" class="link-card">
+                <div class="icon">V</div>
+                <div class="link-name">Volkskrant</div>
+                <div class="link-url">volkskrant.nl</div>
+            </a>
+
+            <a href="https://www.nu.nl" class="link-card">
+                <div class="icon">N</div>
+                <div class="link-name">NU.nl</div>
+                <div class="link-url">nu.nl</div>
+            </a>
+
+            <a href="https://www.theguardian.com/uk" class="link-card">
+                <div class="icon">G</div>
+                <div class="link-name">The Guardian</div>
+                <div class="link-url">theguardian.com</div>
+            </a>
+
+            <a href="https://www.quora.com" class="link-card">
+                <div class="icon">Q</div>
+                <div class="link-name">Quora</div>
+                <div class="link-url">quora.com</div>
+            </a>
+        </div>
+    </div>
+</body>
+</html>
